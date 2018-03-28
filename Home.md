@@ -1,3 +1,3 @@
 Welcome to the wiki_test wiki!
 
-[[New page]]
+[[Compiling GOTM GETM NWES setup using gcc]]
