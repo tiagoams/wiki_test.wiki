@@ -1,9 +1,3 @@
-====== Compiling GOTM-GETM NWES setup using gcc ======
-
-
-----
-
-
 === Directories for standalone GETM for the NWES setup ===
 
 <code>
