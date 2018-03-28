@@ -1,18 +1,18 @@
 === Directories for standalone GETM for the NWES setup ===
 
-<code>
+ <nowiki>
 /gpfs/home/dtc13fpu/
 ~/GETM_ERSEM_SOURCES/standalone_getm/gotm-4.1.0.Piet.uncouple
 ~/GETM_ERSEM_SOURCES/standalone_getm/getm-2.2.2.uncouple
 ~/GETM_ERSEM_SETUPS/north_west_european_shelf_hpc
 ~/GETM_ERSEM_SETUPS/Rules.make
-</code>
+</nowiki>
 
 See transposed setup here:
 
-<code>
+ <nowiki>
 /gpfs/home/uck09rvu/GETM_ERSEM_SETUPS/north_west_european_shelf_hpc/
-</code>
+</nowiki>
 
 Also needed:
 
@@ -29,7 +29,7 @@ GOTM schemas. Either uptodate GOTM/schema or older version below
 
 === Modules used ===
 
-<code>
+ <nowiki>
 . /etc/profile.d/modules.sh
 module purge
 
@@ -39,13 +39,13 @@ module load netcdf-fortran/4.4.4/gcc
 module load mpi/openmpi/2.1.0/gcc/mellanox
 
 module load python/anaconda/2.4.0/2.7
-</code>
+</nowiki>
 
 === Modifications required in GOTM ===
 
 Modify Rules_make as folows
 
-<code>  
+ <nowiki>  
 ifdef HDF5_DIR
 INCDIRS         += -I$(HDF5_DIR)/include
 LINKDIRS        += -L$(HDF5_DIR)/lib
@@ -53,23 +53,23 @@ HDF5LIB         = -L$(HDF5_DIR)/lib -lhdf5_hl -lhdf5
 else
 HDF5LIB         = -lhdf5_hl -lhdf5 -lz
 endif
-</code>
+</nowiki>
 
 === Compile GOTM ===
 
 This will generate the static libraries (.a) in $GOTDMDIR/lib/ and a binary for running GORM standalone in $GOTDMDIR/bin/.
 
-<code>
+ <nowiki>
 cd ~/GOTM/gotm-git/src
 source /gpfs/home/uck09rvu/GETM_ERSEM_SETUPS/north_west_european_shelf_hpc/setup_env.sh
 make distclean
 make
-</code>
+</nowiki>
 
 
 The setup_env.sh file modifies the environment both for GOTM and GETM compilation and running:
 
-<code>
+ <nowiki>
 #!/bin/sh
 
 . /etc/profile.d/modules.sh
@@ -108,32 +108,32 @@ export conf=$1  # use first configuration as the one to run
 
 export compression=False
 
-</code>
+</nowiki>
 
 === Modifications required in GETM ===
 
-<code>
+ <nowiki>
   $GETMDIR/src/ncdf/init_grid_ncdf.F90
   use ncdf_common, only: set_attributes
-</code>
+</nowiki>
   
 In Rules.make   replace
 
-<code>
+ <nowiki>
 TESTLIB        = -L/gpfs/grace/netcdf-4.1.1/intel/lib -lnetcdf -L/gpfs/grace/hdf5-1.8.5-p1//lib -lhdf5_hl -lhdf5 -lz
-</code>
+</nowiki>
 
 with
 
-<code>
+ <nowiki>
 TESTLIB       = $(shell nf-config --flibs)
-</code>  
+</nowiki>  
 
 
 === NOTE ===
 Couldn't use ifort as the only netcdf-fortran module is broken:
 
-<code>
+ <nowiki>
 module show netcdf-fortran/4.4.2/intel
 -------------------------------------------------------------------
 /gpfs/software/modules/env/netcdf-fortran/4.4.2/intel:
@@ -145,7 +145,7 @@ prepend-path     MANPATH /gpfs/software/netcdf/intel/4.3.3.1/share/man
 prepend-path     PKG_CONFIG_PATH /gpfs/software/netcdf/intel/4.3.3.1/lib/pkgconfig
 module           add netcdf/4.3.3.1/intel
 -------------------------------------------------------------------
-</code>
+</nowiki>
 
 
 === Configuration 100x100 n=15 ===
@@ -156,7 +156,7 @@ I have compiled and run this configuration for a cold start by setting BASE_1=1 
   
 Processes crashed here:
 
-<code>
+ <nowiki>
 ==> /gpfs/scratchenv/uck09rvu/active_runs/out_nwes_getm/north_west_european_shelf_hpc/100x100/log/base_1/north_west_european_shelf_hpc.013.stderr <==
     WARNING NaN sweeping not OK with this compiler and/or compile settings
             calc_mean_fields(): initialising variables
@@ -169,7 +169,7 @@ Processes crashed here:
             : saving mean fields ....
  FATAL ERROR: save_2d_ncdf: NetCDF: Index exceeds dimension bound
 
-</code>
+</nowiki>
 
 === Configuration 20x20 n=260 ===
 
